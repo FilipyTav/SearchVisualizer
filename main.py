@@ -1,6 +1,8 @@
-from src import config, window, utils
+from src.grid import Grid
+from src import config, window, utils, grid
 
 if __name__ == "__main__":
     print("hello world")
     WIN = window.init("A* visualizer", config.WIN_WIDTH, config.WIN_WIDTH)
-    utils.print_grid(utils.gen_grid(10, 4))
+    grid: Grid = Grid(5, 5)
+    print(grid)

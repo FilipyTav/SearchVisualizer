@@ -1,0 +1,41 @@
+from src.node import Node
+from src.utils import Coord2D
+from typing import TypeAlias
+from src.node import Node
+
+Matrix2D: TypeAlias = list[list[int]]
+NodeMatrix2D: TypeAlias = list[list[Node]]
+
+
+class Grid:
+    def __init__(self, w: int, h: int) -> None:
+        self.w = w
+        self.h = h
+        self.nodes: NodeMatrix2D = self.gen(w, h)
+
+    def gen(self, w: int, h: int) -> NodeMatrix2D:
+        return [[Node(Coord2D(x, y), 1) for x in range(w)] for y in range(h)]
+
+    def __str__(self) -> str:
+        max_len = 0
+        for row in self.nodes:
+            for node in row:
+                max_len = max(max_len, len(repr(node)))
+
+        align_width = max_len + 2
+
+        output_lines = []
+
+        output_lines.append(
+            f"--- Detailed Grid Print ({self.h} rows x {self.w} columns) ---"
+        )
+
+        for row in self.nodes:
+            row_output = []
+            for node in row:
+                node_repr = repr(node)
+                row_output.append(f"{node_repr:<{align_width}}")
+
+            output_lines.append("| " + " ".join(row_output) + " |")
+
+        return "\n".join(output_lines)
