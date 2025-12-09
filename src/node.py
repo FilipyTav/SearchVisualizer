@@ -6,8 +6,10 @@ from enum import Enum
 class NodeType(Enum):
     NORMAL = 1
     WALL = 2
-    CLOSED = 3
-    OPENED = 4
+    START = 3
+    END = 4
+    CLOSED = 5
+    OPENED = 6
 
 
 class Node:
@@ -27,10 +29,16 @@ class Node:
     def __repr__(self) -> str:
         match self.type:
             case NodeType.NORMAL:
-                return "[ ]"
+                return "0"
 
             case NodeType.WALL:
                 return "W"
+
+            case NodeType.START:
+                return "S"
+
+            case NodeType.END:
+                return "E"
 
             case _:
                 return ""

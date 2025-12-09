@@ -1,4 +1,4 @@
-from src.node import Node
+from src.node import Node, NodeType
 from src.utils import Coord2D
 from typing import TypeAlias
 from src.node import Node
@@ -39,3 +39,6 @@ class Grid:
             output_lines.append("| " + " ".join(row_output) + " |")
 
         return "\n".join(output_lines)
+
+    def set(self, pos: Coord2D, type: NodeType):
+        self.nodes[pos.y][pos.x].type = type
