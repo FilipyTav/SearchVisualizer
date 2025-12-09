@@ -17,17 +17,15 @@ class Node:
         self, pos: Coord2D, size: float, type: NodeType = NodeType.NORMAL
     ) -> None:
         self.pos = pos
-        self.x = pos.x * size
-        self.y = pos.y * size
         self.color = colors.WHITE
         self.neighbours = []
         self.g = float("inf")
         self.f = float("inf")
         self.size = size
-        self.type = type
+        self._type = type
 
     def __repr__(self) -> str:
-        match self.type:
+        match self._type:
             case NodeType.NORMAL:
                 return "0"
 
@@ -42,3 +40,9 @@ class Node:
 
             case _:
                 return ""
+
+    def get_type(self) -> NodeType:
+        return self._type
+
+    def set_type(self, new_type: NodeType) -> None:
+        self._type = new_type

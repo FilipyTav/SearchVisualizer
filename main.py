@@ -5,7 +5,7 @@ from src import config, window, utils, grid
 
 if __name__ == "__main__":
     print("hello world")
-    WIN = window.init("A* visualizer", config.WIN_WIDTH, config.WIN_WIDTH)
+    # WIN = window.init("A* visualizer", config.WIN_WIDTH, config.WIN_WIDTH)
     start: Coord2D = Coord2D(0, 0)
     goal: Coord2D = Coord2D(4, 4)
 

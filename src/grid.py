@@ -41,4 +41,4 @@ class Grid:
         return "\n".join(output_lines)
 
     def set(self, pos: Coord2D, type: NodeType):
-        self.nodes[pos.y][pos.x].type = type
+        self.nodes[pos.y][pos.x].set_type(type)
