@@ -1,7 +1,7 @@
 from src.node import NodeType
 from src.grid import Grid
 from src.utils import Coord2D
-from src import config, window, utils, grid
+from src import config, window, utils, grid, a_star
 
 if __name__ == "__main__":
     print("hello world")
@@ -13,3 +13,4 @@ if __name__ == "__main__":
     grid.set(start, NodeType.START)
     grid.set(goal, NodeType.END)
     print(grid)
+    print(a_star.get_neighbours(goal, Coord2D(5, 5)))
