@@ -1,17 +1,82 @@
+import pygame
+import sys
 from src.node import NodeType
 from src.grid import Grid
 from src.utils import Coord2D
 from src import config, window, utils, grid, a_star
 
 if __name__ == "__main__":
-    # WIN = window.init("A* visualizer", config.WIN_WIDTH, config.WIN_WIDTH)
+    pygame.init()
+    WIN = window.init("A* visualizer", config.WIN_WIDTH, config.WIN_WIDTH)
     start: Coord2D = Coord2D(0, 0)
     goal: Coord2D = Coord2D(4, 4)
 
     grid: Grid = Grid(5, 5)
+
+    CELL_SIZE: tuple[float, float] = (
+        WIN.get_width() / grid.w,
+        WIN.get_height() / grid.h,
+    )
     grid.set(start, NodeType.START)
     grid.set(goal, NodeType.END)
     grid.set(Coord2D(2, 2), NodeType.WALL)
 
     print(grid)
     print(a_star.search(grid, start, goal))
+
+    # start = None
+    # end = None
+
+    running = True
+    while running:
+        # 1. Event Handling
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                running = False
+
+        window.draw(WIN, grid, CELL_SIZE)
+        # for event in pygame.event.get():
+        # if event.type == pygame.QUIT:
+        # run = False
+        #
+        # if pygame.mouse.get_pressed()[0]: # LEFT
+        # pos = pygame.mouse.get_pos()
+        # row, col = get_clicked_pos(pos, ROWS, width)
+        # spot = grid[row][col]
+        # if not start and spot != end:
+        #  start = spot
+        #  start.make_start()
+        #
+        # elif not end and spot != start:
+        #  end = spot
+        #  end.make_end()
+        #
+        # elif spot != end and spot != start:
+        #  spot.make_barrier()
+        #
+        # elif pygame.mouse.get_pressed()[2]: # RIGHT
+        # pos = pygame.mouse.get_pos()
+        # row, col = get_clicked_pos(pos, ROWS, width)
+        # spot = grid[row][col]
+        # spot.reset()
+        # if spot == start:
+        #  start = None
+        # elif spot == end:
+        #  end = None
+        #
+        # if event.type == pygame.KEYDOWN:
+        # if event.key == pygame.K_SPACE and start and end:
+        #  for row in grid:
+        #   for spot in row:
+        #    spot.update_neighbors(grid)
+        #
+        #  algorithm(lambda: draw(win, grid, ROWS, width), grid, start, end)
+        #
+        # if event.key == pygame.K_c:
+        #  start = None
+        #  end = None
+        #  grid = make_grid(ROWS, width)
+        #
+        # pygame.quit()
+    pygame.quit()
+    sys.exit()

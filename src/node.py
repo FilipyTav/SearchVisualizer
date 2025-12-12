@@ -1,3 +1,5 @@
+from pygame import Surface
+import pygame
 from src import colors
 from src.utils import Coord2D
 from enum import Enum
@@ -17,7 +19,6 @@ class Node:
         self, pos: Coord2D, g: float, h: float, type: NodeType = NodeType.NORMAL
     ) -> None:
         self.pos = pos
-        self.color = colors.WHITE
         self.neighbours = []
         self.g = g
         self.h = h
@@ -29,6 +30,24 @@ class Node:
     @property
     def f(self):
         return self.g * self.h
+
+    @property
+    def color(self):
+        match self._type:
+            case NodeType.NORMAL:
+                return colors.WHITE
+
+            case NodeType.WALL:
+                return colors.BLACK
+
+            case NodeType.START:
+                return colors.RED
+
+            case NodeType.END:
+                return colors.YELLOW
+
+            case _:
+                return colors.MINT
 
     def __lt__(self, other: "Node") -> bool:
         return self.f < other.f
@@ -59,3 +78,6 @@ class Node:
 
     def set_type(self, new_type: NodeType) -> None:
         self._type = new_type
+
+    def draw(self, win: Surface, size: tuple[float, float]):
+        pygame.draw.rect(win, self.color, (self.pos.x, self.pos.y, size[0], size[1]))
