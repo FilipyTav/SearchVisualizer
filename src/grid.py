@@ -14,7 +14,7 @@ class Grid:
         self.nodes: NodeMatrix2D = self.gen(w, h)
 
     def gen(self, w: int, h: int) -> NodeMatrix2D:
-        return [[Node(Coord2D(x, y), 1) for x in range(w)] for y in range(h)]
+        return [[Node(Coord2D(x, y), 0, 0) for x in range(w)] for y in range(h)]
 
     def __str__(self) -> str:
         max_len = 0

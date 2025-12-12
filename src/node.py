@@ -14,32 +14,45 @@ class NodeType(Enum):
 
 class Node:
     def __init__(
-        self, pos: Coord2D, size: float, type: NodeType = NodeType.NORMAL
+        self, pos: Coord2D, g: float, h: float, type: NodeType = NodeType.NORMAL
     ) -> None:
         self.pos = pos
         self.color = colors.WHITE
         self.neighbours = []
-        self.g = float("inf")
-        self.f = float("inf")
-        self.size = size
+        self.g = g
+        self.h = h
+        # self.size = size
         self._type = type
 
+        self.parent: "Node" = None
+
+    @property
+    def f(self):
+        return self.g * self.h
+
+    def __lt__(self, other: "Node") -> bool:
+        return self.f < other.f
+
+    def __eq__(self, other) -> bool:
+        return self.pos == other.pos
+
     def __repr__(self) -> str:
-        match self._type:
-            case NodeType.NORMAL:
-                return "0"
-
-            case NodeType.WALL:
-                return "W"
-
-            case NodeType.START:
-                return "S"
-
-            case NodeType.END:
-                return "E"
-
-            case _:
-                return ""
+        return f"pos: {self.pos}, g: {self.g}, f: {self.f}, parent: {self.parent}"
+        # match self._type:
+        #     case NodeType.NORMAL:
+        #         return "0"
+        #
+        #     case NodeType.WALL:
+        #         return "W"
+        #
+        #     case NodeType.START:
+        #         return "S"
+        #
+        #     case NodeType.END:
+        #         return "E"
+        #
+        #     case _:
+        #         return ""
 
     def get_type(self) -> NodeType:
         return self._type
