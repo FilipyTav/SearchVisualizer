@@ -12,6 +12,7 @@ class NodeType(Enum):
     END = 4
     CLOSED = 5
     OPENED = 6
+    PATH = 7
 
 
 class Node:
@@ -68,6 +69,9 @@ class Node:
 
             case NodeType.END:
                 return "E"
+
+            case NodeType.PATH:
+                return "P"
 
             case _:
                 return ""
