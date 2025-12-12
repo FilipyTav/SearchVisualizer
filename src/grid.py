@@ -16,6 +16,9 @@ class Grid:
     def gen(self, w: int, h: int) -> NodeMatrix2D:
         return [[Node(Coord2D(x, y), 0, 0) for x in range(w)] for y in range(h)]
 
+    def clear(self):
+        self.nodes = [[Node(Coord2D(x, y), 0, 0) for x in range(self.w)] for y in range(self.h)]
+
     def get(self, pos: Coord2D):
         return self.nodes[pos.y][pos.x]
 
