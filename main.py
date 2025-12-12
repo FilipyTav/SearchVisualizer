@@ -11,7 +11,7 @@ if __name__ == "__main__":
     grid: Grid = Grid(5, 5)
     grid.set(start, NodeType.START)
     grid.set(goal, NodeType.END)
+    grid.set(Coord2D(2, 2), NodeType.WALL)
 
-    # print(grid)
-    # print(a_star.get_neighbours(goal, Coord2D(5, 5)))
-    print(a_star.search(grid.nodes, start, goal))
+    print(grid)
+    print(a_star.search(grid, start, goal))

@@ -16,6 +16,12 @@ class Grid:
     def gen(self, w: int, h: int) -> NodeMatrix2D:
         return [[Node(Coord2D(x, y), 0, 0) for x in range(w)] for y in range(h)]
 
+    def get(self, pos: Coord2D):
+        return self.nodes[pos.y][pos.x]
+
+    def set(self, pos: Coord2D, type: NodeType):
+        self.nodes[pos.y][pos.x].set_type(type)
+
     def __str__(self) -> str:
         max_len = 0
         for row in self.nodes:
@@ -40,5 +46,3 @@ class Grid:
 
         return "\n".join(output_lines)
 
-    def set(self, pos: Coord2D, type: NodeType):
-        self.nodes[pos.y][pos.x].set_type(type)

@@ -37,22 +37,22 @@ class Node:
         return self.pos == other.pos
 
     def __repr__(self) -> str:
-        return f"pos: {self.pos}, g: {self.g}, f: {self.f}, parent: {self.parent}"
-        # match self._type:
-        #     case NodeType.NORMAL:
-        #         return "0"
-        #
-        #     case NodeType.WALL:
-        #         return "W"
-        #
-        #     case NodeType.START:
-        #         return "S"
-        #
-        #     case NodeType.END:
-        #         return "E"
-        #
-        #     case _:
-        #         return ""
+        # return f"pos: {self.pos}, g: {self.g}, f: {self.f}, parent: {self.parent}"
+        match self._type:
+            case NodeType.NORMAL:
+                return "0"
+
+            case NodeType.WALL:
+                return "W"
+
+            case NodeType.START:
+                return "S"
+
+            case NodeType.END:
+                return "E"
+
+            case _:
+                return ""
 
     def get_type(self) -> NodeType:
         return self._type

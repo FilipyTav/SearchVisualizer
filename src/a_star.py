@@ -1,4 +1,4 @@
-from src.node import Node
+from src.node import Node, NodeType
 from src.grid import Grid, Matrix2D, NodeMatrix2D
 from src.utils import Coord2D
 import math
@@ -15,7 +15,6 @@ def get_neighbours(pos: Coord2D, matrix_size: Coord2D) -> list[Coord2D]:
 
     for dx in range(-1, 2):
         for dy in range(-1, 2):
-
             if dx == 0 and dy == 0:
                 continue
 
@@ -39,7 +38,7 @@ def reconstruct_path(node: Node) -> list[Coord2D]:
     return path[::-1]
 
 
-def search(matrix: NodeMatrix2D, start: Coord2D, end: Coord2D) -> list[Coord2D]:
+def search(matrix: Grid, start: Coord2D, end: Coord2D) -> list[Coord2D]:
     start_node: Node = Node(start, 0, calc_heuristic(start, end))
 
     open_list: list[Node] = [start_node]
@@ -55,9 +54,9 @@ def search(matrix: NodeMatrix2D, start: Coord2D, end: Coord2D) -> list[Coord2D]:
         closed_set.add(best_node.pos)
 
         for n_pos in get_neighbours(
-            best_node.pos, Coord2D(len(matrix), len(matrix[0]))
+            best_node.pos, Coord2D(len(matrix.nodes), len(matrix.nodes[0]))
         ):
-            if n_pos in closed_set:
+            if n_pos in closed_set or matrix.get(n_pos)._type == NodeType.WALL:
                 continue
 
             new_g: float = best_node.g + calc_heuristic(best_node.pos, n_pos)
