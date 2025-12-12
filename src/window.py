@@ -48,9 +48,18 @@ def draw_grid(
 def draw(win: Surface, grid: Grid, cell_size: tuple[float, float]):
     win.fill(colors.WHITE)
 
+    num_rows = len(grid.nodes)
+    num_cols = len(grid.nodes[0])
+
+    win_width, win_height = win.get_size()  # Get the actual window size
+
+    # Use integer division for the official cell width/height
+    cell_width = win_width // num_cols
+    cell_height = win_height // num_rows
+
     for row in grid.nodes:
         for node in row:
-            node.draw(win, cell_size)
+            node.draw(win, (cell_width, cell_height))
 
-    draw_grid(win, WIN_WIDTH, WIN_HEIGHT, len(grid.nodes), len(grid.nodes[0]))
+    draw_grid(win, win_width, win_height, num_cols, num_rows)
     pygame.display.update()

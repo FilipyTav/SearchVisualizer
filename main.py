@@ -14,8 +14,8 @@ if __name__ == "__main__":
     grid: Grid = Grid(5, 5)
 
     CELL_SIZE: tuple[float, float] = (
-        WIN.get_width() / grid.w,
-        WIN.get_height() / grid.h,
+        config.WIN_WIDTH / grid.w,
+        config.WIN_HEIGHT / grid.h,
     )
     grid.set(start, NodeType.START)
     grid.set(goal, NodeType.END)
@@ -33,7 +33,7 @@ if __name__ == "__main__":
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
-
+        pygame.draw.circle(WIN, (0, 255, 0), (0, 0), 5)  # Draw a green dot at (0, 0)
         window.draw(WIN, grid, CELL_SIZE)
         # for event in pygame.event.get():
         # if event.type == pygame.QUIT:

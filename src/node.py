@@ -47,7 +47,7 @@ class Node:
                 return colors.YELLOW
 
             case _:
-                return colors.MINT
+                return colors.BLUE
 
     def __lt__(self, other: "Node") -> bool:
         return self.f < other.f
@@ -56,7 +56,6 @@ class Node:
         return self.pos == other.pos
 
     def __repr__(self) -> str:
-        # return f"pos: {self.pos}, g: {self.g}, f: {self.f}, parent: {self.parent}"
         match self._type:
             case NodeType.NORMAL:
                 return "0"
@@ -80,4 +79,8 @@ class Node:
         self._type = new_type
 
     def draw(self, win: Surface, size: tuple[float, float]):
-        pygame.draw.rect(win, self.color, (self.pos.x, self.pos.y, size[0], size[1]))
+        pygame.draw.rect(
+            win,
+            self.color,
+            (self.pos.x * size[0], self.pos.y * size[1], size[0], size[1]),
+        )
