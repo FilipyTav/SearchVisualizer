@@ -74,7 +74,7 @@ def get_grid_pos(mouse_pos: Coord2D, tile_size: tuple[int, int]) -> Coord2D:
 
 def search_path(grid: Grid) -> list[Coord2D]:
     # Has start and end
-    if grid.start_pos.x != -1 and grid.end_pos.x != -1:
+    if grid.start_pos and grid.end_pos:
         return a_star.search(grid, grid.start_pos, grid.end_pos)
 
     return []

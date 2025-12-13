@@ -14,15 +14,15 @@ class Grid:
         self.w = w
         self.h = h
         self.nodes: NodeMatrix2D = self.gen(w, h)
-        self.start_pos: Coord2D = Coord2D(-1, -1)
-        self.end_pos: Coord2D = Coord2D(-1, -1)
+        self.start_pos = None
+        self.end_pos = None
 
     def gen(self, w: int, h: int) -> NodeMatrix2D:
         return [[Node(Coord2D(x, y), 0, 0) for x in range(w)] for y in range(h)]
 
     def clear(self):
-        self.start_pos = Coord2D(-1, -1)
-        self.end_pos = Coord2D(-1, -1)
+        self.start_pos = None
+        self.end_pos = None
         self.nodes = [
             [Node(Coord2D(x, y), 0, 0) for x in range(self.w)] for y in range(self.h)
         ]
@@ -35,13 +35,11 @@ class Grid:
         return self.nodes[pos_clamp.y][pos_clamp.x]
 
     def set(self, pos: Coord2D, type: NodeType) -> None:
-        node = self.get(pos)
-
         if pos == self.start_pos:
-            self.start_pos = Coord2D(-1, -1)
+            self.start_pos = None
 
         if pos == self.end_pos:
-            self.end_pos = Coord2D(-1, -1)
+            self.end_pos = None
 
         match type:
             case NodeType.NORMAL:
@@ -53,11 +51,13 @@ class Grid:
                 #     self.nodes[pos.y][pos.x].set_type(NodeType.NORMAL)
 
             case NodeType.START:
-                self.set(self.start_pos, NodeType.NORMAL)
+                if self.start_pos:
+                    self.set(self.start_pos, NodeType.NORMAL)
                 self.start_pos = pos
 
             case NodeType.END:
-                self.set(self.end_pos, NodeType.NORMAL)
+                if self.end_pos:
+                    self.set(self.end_pos, NodeType.NORMAL)
                 self.end_pos = pos
 
             case NodeType.PATH:
