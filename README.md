@@ -46,7 +46,7 @@ Um visualizador baseado em Python para o algoritmo A* de busca de caminhos, util
 2. Ative a env disponibilizada:
 
     ```bash
-    /env/bin/activate   
+    . /env/bin/activate   
     ```
 
 Ou, você pode baixar as dependências:
