@@ -29,6 +29,12 @@ class Grid:
         return self.nodes[pos.y][pos.x]
 
     def set(self, pos: Coord2D, type: NodeType) -> None:
+        if pos == self.start_pos:
+            self.start_pos = Coord2D(-1, -1)
+
+        if pos == self.end_pos:
+            self.end_pos = Coord2D(-1, -1)
+
         match type:
             case NodeType.NORMAL:
                 pass
