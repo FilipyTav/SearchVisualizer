@@ -1,5 +1,6 @@
 import pygame
 from pygame.surface import Surface
+from src.node import NodeType
 from src import a_star
 from src.config import WIN_HEIGHT, WIN_WIDTH
 from src.grid import Grid
@@ -77,3 +78,17 @@ def search_path(grid: Grid) -> list[Coord2D]:
         return a_star.search(grid, grid.start_pos, grid.end_pos)
 
     return []
+
+
+def update_path(grid: Grid, path: list[Coord2D]) -> list[Coord2D]:
+    for c in path[1:-1]:
+        if grid.get(c)._type == NodeType.PATH:
+            grid.set(c, NodeType.NORMAL)
+
+    path = search_path(grid)
+
+    if path:
+        for c in path[1:-1]:
+            grid.set(c, NodeType.PATH)
+
+    return path

@@ -8,10 +8,8 @@ from src import config, window, utils, grid, a_star
 if __name__ == "__main__":
     pygame.init()
     WIN = window.init("A* visualizer", config.WIN_WIDTH, config.WIN_WIDTH)
-    start: Coord2D = Coord2D(0, 0)
-    goal: Coord2D = Coord2D(4, 4)
 
-    grid: Grid = Grid(5, 5)
+    grid: Grid = Grid(10, 10)
 
     CELL_SIZE: tuple[float, float] = (
         config.WIN_WIDTH / grid.w,
@@ -38,6 +36,8 @@ if __name__ == "__main__":
                 )
                 if is_dragging:
                     grid.set(grid_pos, NodeType.WALL)
+
+                path = window.update_path(grid, path)
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 pixel_pos: Coord2D = Coord2D(event.pos[0], event.pos[1])
 
@@ -56,15 +56,7 @@ if __name__ == "__main__":
                 elif event.button == 3:
                     grid.set(grid_pos, NodeType.END)
 
-                for c in path[1:-1]:
-                    if grid.get(c)._type == NodeType.PATH:
-                        grid.set(c, NodeType.NORMAL)
-
-                path = window.search_path(grid)
-
-                if path:
-                    for c in path[1:-1]:
-                        grid.set(c, NodeType.PATH)
+                path = window.update_path(grid, path)
 
                 # Validation
                 # if 0 <= grid_pos.x < grid.w and 0 <= grid_pos.y < grid.h:
