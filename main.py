@@ -27,13 +27,13 @@ if __name__ == "__main__":
                 running = False
 
             # --- Mouse Events ---
-            elif event.type == pygame.MOUSEBUTTONUP:
+            elif event.type == pygame.MOUSEBUTTONUP and not is_searching:
                 if event.button == 1:
                     is_dragging = False
                     if not is_searching:
                         path = window.update_path(grid, path)
 
-            elif event.type == pygame.MOUSEMOTION:
+            elif event.type == pygame.MOUSEMOTION and not is_searching:
                 pixel_pos: Coord2D = Coord2D(event.pos[0], event.pos[1])
 
                 grid_pos: Coord2D = window.get_grid_pos(
@@ -42,7 +42,7 @@ if __name__ == "__main__":
                 if is_dragging:
                     grid.set(grid_pos, NodeType.WALL)
 
-            elif event.type == pygame.MOUSEBUTTONDOWN:
+            elif event.type == pygame.MOUSEBUTTONDOWN and not is_searching:
                 pixel_pos: Coord2D = Coord2D(event.pos[0], event.pos[1])
 
                 grid_pos: Coord2D = window.get_grid_pos(
@@ -74,15 +74,15 @@ if __name__ == "__main__":
                     search_steps_gen = None
                     current_step = 0
 
-                elif event.key == pygame.K_w:
+                elif event.key == pygame.K_w and not is_searching:
                     place_walls = not place_walls
 
-                elif event.key == pygame.K_SPACE:
+                elif event.key == pygame.K_SPACE and not is_searching:
                     grid.gen_maze_dfs()
                     if not is_searching:
                         path = window.update_path(grid, path)
 
-                elif event.key == pygame.K_a:
+                elif event.key == pygame.K_a and not is_searching:
                     is_searching = not is_searching
 
                     # Trigger search (start animation)
@@ -98,7 +98,7 @@ if __name__ == "__main__":
                         else:
                             is_searching = False
 
-                elif event.key == pygame.K_e:
+                elif event.key == pygame.K_e and not is_searching:
                     grid.gen_random_walls()
 
                 elif event.key == pygame.K_q:
