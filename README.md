@@ -54,7 +54,7 @@ Ou, você pode baixar as dependências:
 2. Instale as dependências:
 
     ```bash
-    pip install pygame
+    pip install -r requirements.txt
     ```
 
 3. Execute o visualizador:
