@@ -13,7 +13,7 @@ if __name__ == "__main__":
 
     # For A* animation
     is_searching = False
-    search_steps_gen = None  # Will hold the generator
+    search_steps_gen = None
     current_step = 0  # Index of the current step in the animation
 
     is_dragging: bool = False
@@ -30,7 +30,8 @@ if __name__ == "__main__":
             elif event.type == pygame.MOUSEBUTTONUP:
                 if event.button == 1:
                     is_dragging = False
-                    # path = window.update_path(grid, path)
+                    if not is_searching:
+                        path = window.update_path(grid, path)
 
             elif event.type == pygame.MOUSEMOTION:
                 pixel_pos: Coord2D = Coord2D(event.pos[0], event.pos[1])
@@ -59,7 +60,8 @@ if __name__ == "__main__":
                 elif event.button == 3:
                     grid.set(grid_pos, NodeType.END)
 
-                # path = window.update_path(grid, path)
+                if not is_searching:
+                    path = window.update_path(grid, path)
 
                 # Validation
                 # if 0 <= grid_pos.x < grid.w and 0 <= grid_pos.y < grid.h:
@@ -84,16 +86,24 @@ if __name__ == "__main__":
 
                 elif event.key == pygame.K_SPACE:
                     grid.gen_maze_dfs()
-                    # path = window.update_path(grid, path)
+                    if not is_searching:
+                        path = window.update_path(grid, path)
 
-                elif event.key == pygame.K_a and not is_searching:
-                    # Trigger A* search animation
-                    start_pos = grid.start_pos
-                    end_pos = grid.end_pos
-                    if start_pos and end_pos:
-                        search_steps_gen = a_star.search_steps(grid, start_pos, end_pos)
-                        is_searching = True
-                        current_step = 0
+                elif event.key == pygame.K_a:
+                    is_searching = not is_searching
+
+                    # Trigger search (start animation)
+                    if is_searching:
+                        # Start search steps generator (yield steps for animation)
+                        start_pos = grid.start_pos
+                        end_pos = grid.end_pos
+                        if start_pos and end_pos:
+                            search_steps_gen = a_star.search_steps(
+                                grid, start_pos, end_pos
+                            )
+                            current_step = 0
+                        else:
+                            is_searching = False
 
                 elif event.key == pygame.K_e:
                     grid.gen_random_walls()
@@ -104,6 +114,7 @@ if __name__ == "__main__":
 
         # --- A* Animation Logic ---
         if is_searching and search_steps_gen is not None:
+            print("Searching...")
             try:
                 open_list, closed_set, path = next(search_steps_gen)
 
