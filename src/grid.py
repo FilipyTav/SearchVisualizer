@@ -1,3 +1,4 @@
+import random
 from pygame import Surface
 import src.colors
 from src.node import Node, NodeType
@@ -100,3 +101,14 @@ class Grid:
         cell_height = win_height // self.h
 
         return (cell_width, cell_height)
+
+    def gen_random_walls(self):
+        self.clear()
+        # In percentage
+        wall_probability: float = 30
+
+        for row in self.nodes:
+            for node in row:
+                prob: float = random.random()
+                if prob < (wall_probability / 100):
+                    self.set(node.pos, NodeType.WALL)

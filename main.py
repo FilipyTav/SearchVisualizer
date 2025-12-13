@@ -72,6 +72,8 @@ if __name__ == "__main__":
                     print("SPACE key was pressed down! (KEYDOWN)")
                 elif event.key == pygame.K_w:
                     place_walls = not place_walls
+                elif event.key == pygame.K_SPACE:
+                    grid.gen_random_walls()
                 elif event.key == pygame.K_q:
                     print("ESCAPE pressed. Exiting...")
                     running = False
