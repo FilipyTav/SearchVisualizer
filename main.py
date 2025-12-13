@@ -63,13 +63,6 @@ if __name__ == "__main__":
                 if not is_searching:
                     path = window.update_path(grid, path)
 
-                # Validation
-                # if 0 <= grid_pos.x < grid.w and 0 <= grid_pos.y < grid.h:
-                #     print(f"Clicked Pixel: {pixel_pos}")
-                #     print(f"Clicked Tile (Column, Row): ({grid_pos.x}, {grid_pos.y})")
-                # else:
-                #     print("Clicked outside the grid boundaries.")
-
             # --- Keyboard Events ---
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r:
