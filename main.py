@@ -11,11 +11,6 @@ if __name__ == "__main__":
 
     grid: Grid = Grid(50, 50)
 
-    CELL_SIZE: tuple[float, float] = (
-        config.WIN_WIDTH / grid.w,
-        config.WIN_HEIGHT / grid.h,
-    )
-
     is_dragging: bool = False
     place_walls: bool = False
     path: list[Coord2D] = []
@@ -81,7 +76,7 @@ if __name__ == "__main__":
                     print("ESCAPE pressed. Exiting...")
                     running = False
 
-        window.draw(WIN, grid, CELL_SIZE)
+        window.draw(WIN, grid)
         # if pygame.mouse.get_pressed()[0]: # LEFT
         # pos = pygame.mouse.get_pos()
         # row, col = get_clicked_pos(pos, ROWS, width)

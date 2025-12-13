@@ -48,7 +48,7 @@ def draw_grid(
         pygame.draw.line(win, colors.BLACK, start_pos, end_pos)
 
 
-def draw(win: Surface, grid: Grid, cell_size: tuple[float, float]):
+def draw(win: Surface, grid: Grid):
     win.fill(colors.WHITE)
 
     num_rows = len(grid.nodes)
