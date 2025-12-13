@@ -33,6 +33,7 @@ if __name__ == "__main__":
     # start = None
     # end = None
 
+    is_dragging: bool = False
     place_walls: bool = False
     path: list[Coord2D] = []
     running = True
@@ -41,6 +42,17 @@ if __name__ == "__main__":
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            elif event.type == pygame.MOUSEBUTTONUP:
+                if event.button == 1:
+                    is_dragging = False
+            elif event.type == pygame.MOUSEMOTION:
+                pixel_pos: Coord2D = Coord2D(event.pos[0], event.pos[1])
+
+                grid_pos: Coord2D = window.get_grid_pos(
+                    pixel_pos, grid.get_cell_size(WIN)
+                )
+                if is_dragging:
+                    grid.set(grid_pos, NodeType.WALL)
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 pixel_pos: Coord2D = Coord2D(event.pos[0], event.pos[1])
 
@@ -50,6 +62,7 @@ if __name__ == "__main__":
 
                 if event.button == 1:
                     if place_walls:
+                        is_dragging = True
                         grid.set(grid_pos, NodeType.WALL)
                     else:
                         grid.set(grid_pos, NodeType.START)
