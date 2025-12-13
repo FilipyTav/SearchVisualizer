@@ -23,7 +23,7 @@ Um visualizador baseado em Python para o algoritmo A* de busca de caminhos, util
 - **`W`**: Alterna entre o modo de colocação de paredes. Clique com o botão esquerdo para colocar paredes ou definir a posição de início.
 - **`R`**: Limpa a grade
 - **`SPACE`**: Gera um labirinto aleatório utilizando DFS
-- **`A`**: Alterna a animação da busca A*. Inicia a busca A* e visualiza os passos do algoritmo.
+- **`A`**: Inicia a busca A* e visualiza os passos do algoritmo.
 - **`E`**: Gera paredes aleatórias na grade.
 - **`Q`**: Sai do aplicativo.
 
