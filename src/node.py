@@ -47,8 +47,17 @@ class Node:
             case NodeType.END:
                 return colors.TEAL
 
-            case _:
+            case NodeType.PATH:
                 return colors.PURPLE
+
+            case NodeType.OPENED:
+                return colors.GREEN
+
+            case NodeType.CLOSED:
+                return colors.GRAY
+
+            case _:
+                return colors.WHITE
 
     def __lt__(self, other: "Node") -> bool:
         return self.f < other.f
