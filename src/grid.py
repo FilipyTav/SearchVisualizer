@@ -1,9 +1,9 @@
 import random
+from collections import deque
 from pygame import Surface
-import src.colors
 from src.node import Node, NodeType
-from src.utils import Coord2D
-from typing import TypeAlias
+from src.utils import Coord2D, get_neighbours_two_steps
+from typing import Deque, TypeAlias
 from src.node import Node
 
 Matrix2D: TypeAlias = list[list[int]]
@@ -69,6 +69,11 @@ class Grid:
 
         self.get(pos).set_type(type)
 
+    def set_all(self, type: NodeType):
+        for row in self.nodes:
+            for node in row:
+                self.set(node.pos, type)
+
     def __str__(self) -> str:
         max_len = 0
         for row in self.nodes:
@@ -102,6 +107,11 @@ class Grid:
 
         return (cell_width, cell_height)
 
+    def get_random(self):
+        x = random.randint(0, len(self.nodes) - 1)
+        y = random.randint(0, len(self.nodes[0]) - 1)
+        return self.get(Coord2D(x, y))
+
     def gen_random_walls(self):
         self.clear()
         # In percentage
@@ -112,3 +122,47 @@ class Grid:
                 prob: float = random.random()
                 if prob < (wall_probability / 100):
                     self.set(node.pos, NodeType.WALL)
+
+    def gen_maze_dfs(self):
+        self.set_all(NodeType.WALL)
+
+        start: Node = self.get_random()
+        end: Node = start
+        while end == start:
+            end = self.get_random()
+
+        self.set(start.pos, NodeType.NORMAL)
+        self.set(end.pos, NodeType.NORMAL)
+
+        visited: set[Coord2D] = set()
+        stack: Deque[Coord2D] = deque()
+
+        current_pos: Coord2D = start.pos
+        visited.add(current_pos)
+        stack.append(current_pos)
+
+        while stack:
+            current_pos = stack.pop()
+
+            neighbours: list[Coord2D] = get_neighbours_two_steps(
+                current_pos, Coord2D(self.w, self.h)
+            )
+            unvisited_neighbours = [n for n in neighbours if n not in visited]
+
+            if unvisited_neighbours:
+                stack.append(current_pos)
+
+                next_pos: Coord2D = random.choice(unvisited_neighbours)
+
+                wall_pos = Coord2D(
+                    (current_pos.x + next_pos.x) // 2, (current_pos.y + next_pos.y) // 2
+                )
+
+                self.set(wall_pos, NodeType.NORMAL)
+                self.set(next_pos, NodeType.NORMAL)
+
+                visited.add(next_pos)
+                stack.append(next_pos)
+
+        self.set(start.pos, NodeType.START)
+        self.set(end.pos, NodeType.END)

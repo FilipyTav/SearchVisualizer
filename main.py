@@ -9,7 +9,8 @@ if __name__ == "__main__":
     pygame.init()
     WIN = window.init("A* visualizer", config.WIN_WIDTH, config.WIN_WIDTH)
 
-    grid: Grid = Grid(10, 10)
+    grid: Grid = Grid(50, 50)
+    grid.gen_maze_dfs()
 
     CELL_SIZE: tuple[float, float] = (
         config.WIN_WIDTH / grid.w,
@@ -73,6 +74,9 @@ if __name__ == "__main__":
                 elif event.key == pygame.K_w:
                     place_walls = not place_walls
                 elif event.key == pygame.K_SPACE:
+                    grid.gen_maze_dfs()
+                    path = window.update_path(grid, path)
+                elif event.key == pygame.K_e:
                     grid.gen_random_walls()
                 elif event.key == pygame.K_q:
                     print("ESCAPE pressed. Exiting...")
