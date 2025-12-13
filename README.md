@@ -10,6 +10,30 @@ Um visualizador baseado em Python para o algoritmo A* de busca de caminhos, util
 - **Função de Reset**: Redefina a grade e todos os parâmetros para uma nova busca.
 - **Controle da Busca**: Inicie e pause a busca A*, coloque paredes e controle a grade por eventos de teclado e mouse.
 
+## Controles
+
+### Controles do Mouse
+
+- **Clique Esquerdo (1)**: Define a posição de início ou coloca paredes(pressione w para alternar).
+- **Clique Direito (3)**: Define a posição de fim.
+- **Arraste do Mouse**: Ao colocar paredes, segure e arraste para colocar múltiplas paredes.
+
+### Controles de Teclado
+
+- **`W`**: Alterna entre o modo de colocação de paredes. Clique com o botão esquerdo para colocar paredes ou definir a posição de início.
+- **`R`**: Limpa a grade
+- **`SPACE`**: Gera um labirinto aleatório utilizando DFS
+- **`A`**: Alterna a animação da busca A*. Inicia a busca A* e visualiza os passos do algoritmo.
+- **`E`**: Gera paredes aleatórias na grade.
+- **`Q`**: Sai do aplicativo.
+
+
+## Grupo
+
+- Filipy Tavares dos Santos
+- Luiz Otávio Machado Seles
+- Naum Calebe Felix Sarti
+
 ## Requisitos
 
 - Python 3.x
@@ -18,6 +42,15 @@ Um visualizador baseado em Python para o algoritmo A* de busca de caminhos, util
 ## Instalação
 
 1. Clone o repositório ou baixe os arquivos do projeto.
+
+2. Ative a env disponibilizada:
+
+    ```bash
+    /env/bin/activate   
+    ```
+
+Ou, você pode baixar as dependências:
+
 2. Instale as dependências:
 
     ```bash
@@ -29,23 +62,6 @@ Um visualizador baseado em Python para o algoritmo A* de busca de caminhos, util
     ```bash
     python main.py
     ```
-
-## Controles
-
-### Controles do Mouse
-
-- **Clique Esquerdo (1)**: Defina a posição de início ou arraste para colocar paredes.
-- **Clique Direito (3)**: Defina a posição de fim.
-- **Arraste do Mouse**: Ao colocar paredes, segure e arraste para colocar múltiplas paredes.
-
-### Controles de Teclado
-
-- **`W`**: Alterna entre o modo de colocação de paredes. Clique com o botão esquerdo para colocar paredes ou definir a posição de início.
-- **`R`**: Redefine a grade e limpa todas as paredes, posições de início e fim.
-- **`SPACE`**: Gere um labirinto aleatório utilizando DFS e atualize a grade.
-- **`A`**: Alterna a animação da busca A*. Inicia a busca A* e visualiza os passos do algoritmo.
-- **`E`**: Gere paredes aleatórias na grade.
-- **`Q`**: Sai do aplicativo.
 
 ## Como Funciona
 
