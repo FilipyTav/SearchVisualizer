@@ -1,3 +1,4 @@
+from pygame import Surface
 from src.node import Node, NodeType
 from src.utils import Coord2D
 from typing import TypeAlias
@@ -17,7 +18,9 @@ class Grid:
         return [[Node(Coord2D(x, y), 0, 0) for x in range(w)] for y in range(h)]
 
     def clear(self):
-        self.nodes = [[Node(Coord2D(x, y), 0, 0) for x in range(self.w)] for y in range(self.h)]
+        self.nodes = [
+            [Node(Coord2D(x, y), 0, 0) for x in range(self.w)] for y in range(self.h)
+        ]
 
     def get(self, pos: Coord2D):
         return self.nodes[pos.y][pos.x]
@@ -49,3 +52,11 @@ class Grid:
 
         return "\n".join(output_lines)
 
+    def get_cell_size(self, win: Surface):
+        win_width, win_height = win.get_size()  # Get the actual window size
+
+        # Use integer division for the official cell width/height
+        cell_width = win_width // self.w
+        cell_height = win_height // self.h
+
+        return (cell_width, cell_height)

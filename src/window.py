@@ -3,6 +3,7 @@ from pygame.surface import Surface
 from src.config import WIN_HEIGHT, WIN_WIDTH
 from src.grid import Grid
 from src import colors
+from src.utils import Coord2D
 
 
 def init(title: str, width: float, height: float) -> Surface:
@@ -63,3 +64,7 @@ def draw(win: Surface, grid: Grid, cell_size: tuple[float, float]):
 
     draw_grid(win, win_width, win_height, num_cols, num_rows)
     pygame.display.update()
+
+
+def get_grid_pos(mouse_pos: Coord2D, tile_size: tuple[int, int]) -> Coord2D:
+    return Coord2D(mouse_pos.x // tile_size[0], mouse_pos.y // tile_size[1])

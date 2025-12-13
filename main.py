@@ -39,6 +39,22 @@ if __name__ == "__main__":
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+            elif event.type == pygame.MOUSEBUTTONDOWN:
+                # 1. Get the pixel coordinates (event.pos)
+                pixel_pos: Coord2D = Coord2D(event.pos[0], event.pos[1])
+
+                # 2. Call the function to get the grid coordinates
+                grid_pos: Coord2D = window.get_grid_pos(
+                    pixel_pos, grid.get_cell_size(WIN)
+                )
+
+                # 3. Validation (Optional, but recommended)
+                if 0 <= grid_pos.x < grid.w and 0 <= grid_pos.y < grid.h:
+                    print(f"Clicked Pixel: {pixel_pos}")
+                    print(f"Clicked Tile (Column, Row): ({grid_pos.x}, {grid_pos.y})")
+                else:
+                    print("Clicked outside the grid boundaries.")
+
         pygame.draw.circle(WIN, (0, 255, 0), (0, 0), 5)  # Draw a green dot at (0, 0)
         window.draw(WIN, grid, CELL_SIZE)
         # for event in pygame.event.get():
