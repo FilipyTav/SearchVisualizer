@@ -10,7 +10,6 @@ if __name__ == "__main__":
     WIN = window.init("A* visualizer", config.WIN_WIDTH, config.WIN_WIDTH)
 
     grid: Grid = Grid(50, 50)
-    grid.gen_maze_dfs()
 
     CELL_SIZE: tuple[float, float] = (
         config.WIN_WIDTH / grid.w,
@@ -29,6 +28,7 @@ if __name__ == "__main__":
             elif event.type == pygame.MOUSEBUTTONUP:
                 if event.button == 1:
                     is_dragging = False
+                    path = window.update_path(grid, path)
             elif event.type == pygame.MOUSEMOTION:
                 pixel_pos: Coord2D = Coord2D(event.pos[0], event.pos[1])
 
@@ -38,7 +38,6 @@ if __name__ == "__main__":
                 if is_dragging:
                     grid.set(grid_pos, NodeType.WALL)
 
-                path = window.update_path(grid, path)
             elif event.type == pygame.MOUSEBUTTONDOWN:
                 pixel_pos: Coord2D = Coord2D(event.pos[0], event.pos[1])
 
