@@ -55,12 +55,15 @@ if __name__ == "__main__":
                 else:
                     print("Clicked outside the grid boundaries.")
 
-        pygame.draw.circle(WIN, (0, 255, 0), (0, 0), 5)  # Draw a green dot at (0, 0)
+            elif event.type == pygame.KEYDOWN:
+                if event.key == pygame.K_r:
+                    grid.clear()
+                    print("SPACE key was pressed down! (KEYDOWN)")
+                elif event.key == pygame.K_q:
+                    print("ESCAPE pressed. Exiting...")
+                    running = False
+
         window.draw(WIN, grid, CELL_SIZE)
-        # for event in pygame.event.get():
-        # if event.type == pygame.QUIT:
-        # run = False
-        #
         # if pygame.mouse.get_pressed()[0]: # LEFT
         # pos = pygame.mouse.get_pos()
         # row, col = get_clicked_pos(pos, ROWS, width)
@@ -93,12 +96,5 @@ if __name__ == "__main__":
         #    spot.update_neighbors(grid)
         #
         #  algorithm(lambda: draw(win, grid, ROWS, width), grid, start, end)
-        #
-        # if event.key == pygame.K_c:
-        #  start = None
-        #  end = None
-        #  grid = make_grid(ROWS, width)
-        #
-        # pygame.quit()
     pygame.quit()
     sys.exit()
