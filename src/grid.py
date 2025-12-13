@@ -43,6 +43,8 @@ class Grid:
             case NodeType.END:
                 self.set(self.end_pos, NodeType.NORMAL)
                 self.end_pos = pos
+
+            case NodeType.PATH:
                 pass
 
             case _:

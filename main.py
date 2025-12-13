@@ -33,6 +33,7 @@ if __name__ == "__main__":
     # start = None
     # end = None
 
+    path: list[Coord2D] = []
     running = True
     while running:
         # 1. Event Handling
@@ -52,6 +53,16 @@ if __name__ == "__main__":
                 # 2. Right Mouse Button
                 elif event.button == 3:
                     grid.set(grid_pos, NodeType.END)
+
+                for c in path[1:-1]:
+                    if grid.get(c)._type == NodeType.PATH:
+                        grid.set(c, NodeType.NORMAL)
+
+                path = window.search_path(grid)
+
+                if path:
+                    for c in path[1:-1]:
+                        grid.set(c, NodeType.PATH)
 
                 # Validation
                 # if 0 <= grid_pos.x < grid.w and 0 <= grid_pos.y < grid.h:

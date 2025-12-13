@@ -1,5 +1,6 @@
 import pygame
 from pygame.surface import Surface
+from src import a_star
 from src.config import WIN_HEIGHT, WIN_WIDTH
 from src.grid import Grid
 from src import colors
@@ -68,3 +69,11 @@ def draw(win: Surface, grid: Grid, cell_size: tuple[float, float]):
 
 def get_grid_pos(mouse_pos: Coord2D, tile_size: tuple[int, int]) -> Coord2D:
     return Coord2D(mouse_pos.x // tile_size[0], mouse_pos.y // tile_size[1])
+
+
+def search_path(grid: Grid) -> list[Coord2D]:
+    # Has start and end
+    if grid.start_pos.x != -1 and grid.end_pos.x != -1:
+        return a_star.search(grid, grid.start_pos, grid.end_pos)
+
+    return []
