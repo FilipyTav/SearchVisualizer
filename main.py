@@ -68,6 +68,7 @@ if __name__ == "__main__":
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r:
                     grid.clear()
+                    place_walls = False
                     print("SPACE key was pressed down! (KEYDOWN)")
                 elif event.key == pygame.K_w:
                     place_walls = not place_walls
