@@ -43,14 +43,6 @@ Um visualizador baseado em Python para o algoritmo A* de busca de caminhos, util
 
 1. Clone o repositório ou baixe os arquivos do projeto.
 
-2. Ative a env disponibilizada:
-
-    ```bash
-    . /env/bin/activate   
-    ```
-
-Ou, você pode baixar as dependências:
-
 2. Instale as dependências:
 
     ```bash
