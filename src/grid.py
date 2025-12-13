@@ -46,9 +46,9 @@ class Grid:
                 pass
 
             case NodeType.WALL:
-                pass
                 # if node._type == NodeType.WALL:
                 #     self.nodes[pos.y][pos.x].set_type(NodeType.NORMAL)
+                pass
 
             case NodeType.START:
                 if self.start_pos:
@@ -67,7 +67,6 @@ class Grid:
                 pass
 
         self.get(pos).set_type(type)
-        # self.nodes[pos.y][pos.x].set_type(type)
 
     def __str__(self) -> str:
         max_len = 0
