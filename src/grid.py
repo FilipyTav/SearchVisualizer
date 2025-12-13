@@ -1,4 +1,5 @@
 from pygame import Surface
+import src.colors
 from src.node import Node, NodeType
 from src.utils import Coord2D
 from typing import TypeAlias
@@ -13,6 +14,8 @@ class Grid:
         self.w = w
         self.h = h
         self.nodes: NodeMatrix2D = self.gen(w, h)
+        self.start_pos: Coord2D = Coord2D(-1, -1)
+        self.end_pos: Coord2D = Coord2D(-1, -1)
 
     def gen(self, w: int, h: int) -> NodeMatrix2D:
         return [[Node(Coord2D(x, y), 0, 0) for x in range(w)] for y in range(h)]
@@ -25,7 +28,26 @@ class Grid:
     def get(self, pos: Coord2D):
         return self.nodes[pos.y][pos.x]
 
-    def set(self, pos: Coord2D, type: NodeType):
+    def set(self, pos: Coord2D, type: NodeType) -> None:
+        match type:
+            case NodeType.NORMAL:
+                pass
+
+            case NodeType.WALL:
+                pass
+
+            case NodeType.START:
+                self.set(self.start_pos, NodeType.NORMAL)
+                self.start_pos = pos
+
+            case NodeType.END:
+                self.set(self.end_pos, NodeType.NORMAL)
+                self.end_pos = pos
+                pass
+
+            case _:
+                pass
+
         self.nodes[pos.y][pos.x].set_type(type)
 
     def __str__(self) -> str:
