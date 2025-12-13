@@ -20,10 +20,13 @@ if __name__ == "__main__":
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
+
+            # --- Mouse Events ---
             elif event.type == pygame.MOUSEBUTTONUP:
                 if event.button == 1:
                     is_dragging = False
                     path = window.update_path(grid, path)
+
             elif event.type == pygame.MOUSEMOTION:
                 pixel_pos: Coord2D = Coord2D(event.pos[0], event.pos[1])
 
@@ -60,18 +63,24 @@ if __name__ == "__main__":
                 # else:
                 #     print("Clicked outside the grid boundaries.")
 
+            # --- Keyboard Events ---
             elif event.type == pygame.KEYDOWN:
                 if event.key == pygame.K_r:
+                    # Reset
                     grid.clear()
                     place_walls = False
-                    print("SPACE key was pressed down! (KEYDOWN)")
+                    path = []
+
                 elif event.key == pygame.K_w:
                     place_walls = not place_walls
+
                 elif event.key == pygame.K_SPACE:
                     grid.gen_maze_dfs()
                     path = window.update_path(grid, path)
+
                 elif event.key == pygame.K_e:
                     grid.gen_random_walls()
+
                 elif event.key == pygame.K_q:
                     print("ESCAPE pressed. Exiting...")
                     running = False
