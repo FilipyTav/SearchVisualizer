@@ -45,10 +45,10 @@ class Node:
                 return colors.RED
 
             case NodeType.END:
-                return colors.YELLOW
+                return colors.TEAL
 
             case _:
-                return colors.BLUE
+                return colors.PURPLE
 
     def __lt__(self, other: "Node") -> bool:
         return self.f < other.f
