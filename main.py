@@ -17,18 +17,18 @@ if __name__ == "__main__":
         config.WIN_WIDTH / grid.w,
         config.WIN_HEIGHT / grid.h,
     )
-    grid.set(start, NodeType.START)
-    grid.set(goal, NodeType.END)
-    grid.set(Coord2D(2, 1), NodeType.WALL)
-    grid.set(Coord2D(2, 2), NodeType.WALL)
-    grid.set(Coord2D(2, 3), NodeType.WALL)
-    grid.set(Coord2D(2, 4), NodeType.WALL)
+    # grid.set(start, NodeType.START)
+    # grid.set(goal, NodeType.END)
+    # grid.set(Coord2D(2, 1), NodeType.WALL)
+    # grid.set(Coord2D(2, 2), NodeType.WALL)
+    # grid.set(Coord2D(2, 3), NodeType.WALL)
+    # grid.set(Coord2D(2, 4), NodeType.WALL)
 
-    print(grid)
-    path: list[Coord2D] = a_star.search(grid, start, goal)
-    for c in path[1:-1]:
-        grid.set(c, NodeType.PATH)
-    print(grid)
+    # print(grid)
+    # path: list[Coord2D] = a_star.search(grid, start, goal)
+    # for c in path[1:-1]:
+    #     grid.set(c, NodeType.PATH)
+    # print(grid)
 
     # start = None
     # end = None
