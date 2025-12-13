@@ -28,9 +28,15 @@ class Grid:
         ]
 
     def get(self, pos: Coord2D):
-        return self.nodes[pos.y][pos.x]
+        pos_clamp: Coord2D = Coord2D(
+            max(0, min(pos.x, self.w - 1)), max(0, min(pos.y, self.h - 1))
+        )
+
+        return self.nodes[pos_clamp.y][pos_clamp.x]
 
     def set(self, pos: Coord2D, type: NodeType) -> None:
+        node = self.get(pos)
+
         if pos == self.start_pos:
             self.start_pos = Coord2D(-1, -1)
 
@@ -43,6 +49,8 @@ class Grid:
 
             case NodeType.WALL:
                 pass
+                # if node._type == NodeType.WALL:
+                #     self.nodes[pos.y][pos.x].set_type(NodeType.NORMAL)
 
             case NodeType.START:
                 self.set(self.start_pos, NodeType.NORMAL)
@@ -58,7 +66,8 @@ class Grid:
             case _:
                 pass
 
-        self.nodes[pos.y][pos.x].set_type(type)
+        self.get(pos).set_type(type)
+        # self.nodes[pos.y][pos.x].set_type(type)
 
     def __str__(self) -> str:
         max_len = 0
