@@ -21,6 +21,8 @@ class Grid:
         return [[Node(Coord2D(x, y), 0, 0) for x in range(w)] for y in range(h)]
 
     def clear(self):
+        self.start_pos = Coord2D(-1, -1)
+        self.end_pos = Coord2D(-1, -1)
         self.nodes = [
             [Node(Coord2D(x, y), 0, 0) for x in range(self.w)] for y in range(self.h)
         ]
