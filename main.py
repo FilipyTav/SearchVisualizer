@@ -107,7 +107,6 @@ if __name__ == "__main__":
 
         # --- A* Animation Logic ---
         if is_searching and search_steps_gen is not None:
-            print("Searching...")
             try:
                 open_list, closed_set, path = next(search_steps_gen)
 
