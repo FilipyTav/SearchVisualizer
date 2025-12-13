@@ -2,6 +2,12 @@
 
 Um visualizador baseado em Python para o algoritmo A* de busca de caminhos, utilizando `pygame`. Essa ferramenta permite visualizar em tempo real os passos do algoritmo A*, com a capacidade de interagir colocando paredes, definindo posições de início/fim e vendo o progresso da busca do algoritmo.
 
+## Menor Caminho:
+![Encontra o menor caminho](./imgs/a_star_path.png) 
+
+## Animação:
+![Mostra quais nodes foram analisados - Animação](./imgs/a_star_anim.png) 
+
 ## Funcionalidades
 
 - **Grade Interativa**: Use o mouse para colocar paredes, definir pontos de início e fim.
