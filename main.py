@@ -33,6 +33,7 @@ if __name__ == "__main__":
     # start = None
     # end = None
 
+    place_walls: bool = False
     path: list[Coord2D] = []
     running = True
     while running:
@@ -48,7 +49,10 @@ if __name__ == "__main__":
                 )
 
                 if event.button == 1:
-                    grid.set(grid_pos, NodeType.START)
+                    if place_walls:
+                        grid.set(grid_pos, NodeType.WALL)
+                    else:
+                        grid.set(grid_pos, NodeType.START)
 
                 # 2. Right Mouse Button
                 elif event.button == 3:
@@ -75,6 +79,8 @@ if __name__ == "__main__":
                 if event.key == pygame.K_r:
                     grid.clear()
                     print("SPACE key was pressed down! (KEYDOWN)")
+                elif event.key == pygame.K_w:
+                    place_walls = not place_walls
                 elif event.key == pygame.K_q:
                     print("ESCAPE pressed. Exiting...")
                     running = False
